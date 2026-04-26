@@ -1,0 +1,18 @@
+[build]
+dockerfilePath = "Dockerfile.hermes"
+
+[deploy]
+healthcheckPath = "/"
+healthcheckPort = 18789
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
+
+[environment]
+# Required: Your LLM API key (OpenRouter, Anthropic, etc.)
+# OPENROUTER_API_KEY = "your-key-here"
+
+# Optional: Hermes configuration
+# Set via railway variables, not here (secrets)
+
+# Gateway port (Railway exposes via PORT env var, Hermes uses 18789 by default)
+# hermes_port = "3000"

@@ -1,0 +1,28 @@
+FROM python:3.11-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV HERMES_HOME=/root/.hermes
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Hermes
+RUN curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash
+
+# Pre-install common Python dependencies to avoid repeated installs
+RUN pip install faster-whisper python-dotenv httpx aiohttp
+
+# Copy hermes home structure (optional - mount volume at runtime for persistence)
+RUN mkdir -p ${HERMES_HOME}
+
+# Default command - run gateway
+CMD ["hermes", "gateway", "run"]
+
+# Alternative commands:
+# CMD ["hermes", "chat"]
+# CMD ["hermes", "gateway", "run", "--replace"]
